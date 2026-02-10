@@ -1,0 +1,56 @@
+<mvc:View
+    controllerName="ui5.trail.formatters.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="page"
+        title="{i18n>title}">
+        <content>
+            <List
+                id="ordersList"
+                items="{/Orders}"
+                mode="SingleSelectMaster">
+
+                <ObjectListItem id="_IDGenObjectListItem"
+                    title="{CustomerName}"
+                    intro=" {OrderID}"
+                    number="{Price}"
+                    type="Navigation"
+                    press="onItemPress"
+                    numberState="{
+                        path: 'Status',
+                        formatter: '.formatStatusState'
+                    }">
+
+                    <attributes>
+                        <ObjectAttribute id="_IDGenObjectAttribute1"
+                            title="Category"
+                            text="{Category}" />
+
+                        <ObjectAttribute id="_IDGenObjectAttribute2"
+                            title="City"
+                            text="{ShippingAddress/City}" />
+
+                        <ObjectAttribute id="_IDGenObjectAttribute3"
+                            title="Ordered Date"
+                            text="{'OrderedDate'}" />
+                    </attributes>
+
+                    <firstStatus>
+                        <ObjectStatus id="_IDGenObjectStatus"
+                            text="{Status}"
+                            state="{
+                                path: 'Status',
+                                formatter: '.formatStatusState'
+                            }"/>
+                    </firstStatus>
+                </ObjectListItem>
+
+            </List>
+
+        </content>
+    </Page>
+
+</mvc:View>
